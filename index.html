@@ -432,7 +432,8 @@
                 Semoga tahun ini menjadi tahun terbaikmu!
                 <strong>Happy Birthday, Hanita Gembel! 🎂🎉</strong>
             </p>
-            <button class="btn" onclick="closeModal()">Terima Kasih 💕</button>
+            <!-- Tombol ini langsung ke WhatsApp -->
+            <button class="btn" onclick="kirimWA()">Terima Kasih 💕</button>
         </div>
     </div>
 
@@ -446,22 +447,51 @@
         const MUSIC_URL = "https://free-orange-vur6uyrf.edgeone.dev";
         const MUSIC_TITLE = "Selamat Ulang Tahun, Hanita Gembel";
 
+        /* =====================================================
+           ⬇️⬇️⬇️  KONFIGURASI WHATSAPP  ⬇️⬇️⬇️
+           Nomor WA tujuan & teks pesan panjang.
+           ===================================================== */
+        const WA_NUMBER = "6285181272884"; // nomor WA tujuan (tanpa + / spasi)
+
+        const WA_MESSAGE =
+`Terima kasih temanku! 💕
+
+Hanita Gembel, terima kasih sudah menjadi sahabat yang luar biasa. Terima kasih untuk semua tawa, cerita, dan kenangan yang sudah kita lewati bersama. Kamu adalah salah satu orang terbaik yang pernah aku kenal, dan aku bersyukur bisa mengenalmu.
+
+Di hari ulang tahunmu ini, aku ingin mengucapkan sekali lagi: selamat ulang tahun, Hanita Gembel! 🎂🎉
+
+Semoga Allah selalu memberikan kesehatan, kebahagiaan, rezeki yang melimpah, dan umur yang panjang penuh berkah. Semoga semua impianmu satu per satu bisa terwujud, dan semoga setiap langkahmu selalu dimudahkan.
+
+Tetaplah menjadi dirimu sendiri — ceria, tulus, dan selalu bisa bikin orang lain tersenyum. Jangan pernah berubah ya, karena kamu sudah luar biasa seperti sekarang.
+
+Terima kasih sudah hadir dalam hidupku, temanku. Aku doakan yang terbaik untukmu, selalu. 💖
+
+Sekali lagi, selamat ulang tahun, Hanita Gembel! Semoga tahun ini menjadi tahun terbaikmu. 🎈✨`;
+
         /* ===================================================== */
 
+        // ---- Fungsi kirim ke WhatsApp ----
+        function kirimWA() {
+            // encodeURIComponent agar teks aman dipakai di URL (spasi, emoji, baris baru, dll)
+            const textEncoded = encodeURIComponent(WA_MESSAGE);
+            const waURL = `https://wa.me/${WA_NUMBER}?text=${textEncoded}`;
+            // Buka WhatsApp (tab baru)
+            window.open(waURL, '_blank');
+            // Tutup modal
+            closeModal();
+        }
+
+        // ---- Musik ----
         const audio = document.getElementById('bgMusic');
         const playBtn = document.getElementById('playBtn');
         const musicPlayer = document.getElementById('musicPlayer');
         const volumeSlider = document.getElementById('volumeSlider');
         const musicTitle = document.getElementById('musicTitle');
 
-        // Set sumber audio & judul dari URL yang diisi di atas
         audio.src = MUSIC_URL;
         musicTitle.textContent = MUSIC_TITLE;
-
-        // Set volume awal
         audio.volume = volumeSlider.value;
 
-        // Fungsi play / pause
         function toggleMusic() {
             if (audio.paused) {
                 audio.play()
@@ -479,12 +509,10 @@
             }
         }
 
-        // Kontrol volume
         volumeSlider.addEventListener('input', function() {
             audio.volume = this.value;
         });
 
-        // Reset tombol saat lagu selesai (jika loop dimatikan)
         audio.addEventListener('ended', function() {
             playBtn.textContent = '▶';
             musicPlayer.classList.remove('playing');
