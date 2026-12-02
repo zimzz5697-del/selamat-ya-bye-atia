@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun, Hanita Gembel! 🎂</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            position: absolute;
+            animation: fall linear infinite;
+            z-index: 1;
+            top: -10px;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(720deg);
+            }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 50px 40px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 10;
+            animation: cardEntry 1s ease-out;
+            border: 3px solid rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes cardEntry {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .cake {
+            font-size: 80px;
+            display: inline-block;
+            animation: bounce 2s ease-in-out infinite;
+            margin-bottom: 10px;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3em;
+            background: linear-gradient(45deg, #ff6b6b, #feca57, #ff9ff3, #54a0ff);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s ease infinite;
+            margin: 10px 0;
+            line-height: 1.2;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .name {
+            font-size: 1.2em;
+            color: #764ba2;
+            font-weight: 600;
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .name span {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.6em;
+            text-transform: none;
+            color: #ff6b6b;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .message {
+            font-size: 1.05em;
+            line-height: 1.8;
+            color: #444;
+            margin: 25px 0;
+            padding: 0 10px;
+        }
+
+        .message p {
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            color: #ff6b6b;
+            font-weight: 600;
+        }
+
+        .divider {
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b6b, #feca57);
+            border-radius: 2px;
+            margin: 20px auto;
+        }
+
+        .signature {
+            margin-top: 30px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5em;
+            color: #764ba2;
+        }
+
+        .signature small {
+            display: block;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.6em;
+            color: #999;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+
+        .btn {
+            margin-top: 25px;
+            padding: 14px 35px;
+            font-size: 1em;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4);
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(255, 107, 107, 0.6);
+        }
+
+        .btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .balloon {
+            position: fixed;
+            font-size: 50px;
+            animation: float 6s ease-in-out infinite;
+            z-index: 2;
+            opacity: 0.85;
+        }
+
+        .balloon:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+        .balloon:nth-child(2) { top: 20%; right: 8%; animation-delay: 1.5s; }
+        .balloon:nth-child(3) { bottom: 15%; left: 10%; animation-delay: 3s; }
+        .balloon:nth-child(4) { bottom: 20%; right: 5%; animation-delay: 4.5s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-30px) rotate(5deg); }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 25px;
+            padding: 40px 30px;
+            max-width: 450px;
+            text-align: center;
+            animation: cardEntry 0.5s ease-out;
+            position: relative;
+        }
+
+        .modal-content h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2em;
+            color: #ff6b6b;
+            margin-bottom: 15px;
+        }
+
+        .modal-content p {
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5em;
+            cursor: pointer;
+            color: #999;
+            background: none;
+            border: none;
+        }
+
+        .close-btn:hover { color: #ff6b6b; }
+
+        /* ==== PLAYER MUSIK DI BAWAH ==== */
+        .music-player {
+            margin-top: 25px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 18px 25px;
+            max-width: 600px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+            z-index: 10;
+            position: relative;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            animation: cardEntry 1.2s ease-out;
+        }
+
+        .music-icon {
+            font-size: 32px;
+            animation: spin 4s linear infinite;
+            flex-shrink: 0;
+        }
+
+        .music-player.playing .music-icon {
+            animation-play-state: running;
+        }
+
+        .music-player:not(.playing) .music-icon {
+            animation-play-state: paused;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .music-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .music-title {
+            font-size: 0.9em;
+            font-weight: 600;
+            color: #764ba2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .music-sub {
+            font-size: 0.75em;
+            color: #999;
+        }
+
+        .music-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .play-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            color: white;
+            font-size: 1.2em;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+            transition: all 0.2s ease;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .play-btn:active {
+            transform: scale(0.95);
+        }
+
+        .volume-slider {
+            width: 80px;
+            accent-color: #ff6b6b;
+            cursor: pointer;
+        }
+
+        @media (max-width: 500px) {
+            .card { padding: 35px 25px; }
+            h1 { font-size: 2.3em; }
+            .cake { font-size: 60px; }
+            .message { font-size: 0.95em; }
+            .music-player { padding: 15px; gap: 10px; }
+            .volume-slider { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="balloon">🎈</div>
+    <div class="balloon">🎈</div>
+    <div class="balloon">🎈</div>
+    <div class="balloon">🎈</div>
+
+    <div class="card">
+        <div class="cake">🎂</div>
+        <h1>Selamat Ulang Tahun!</h1>
+        <div class="name">
+            Untuk Sahabat Tersayang
+            <span>Hanita Gembel</span>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="message">
+            <p>Hai <span class="highlight">Hanita Gembel</span>! 🎉</p>
+            <p>
+                Selamat ulang tahun ya, <span class="highlight">Hanita Gembel</span>!
+                Semoga di hari yang spesial ini kamu selalu diberikan
+                kesehatan, kebahagiaan, dan rezeki yang melimpah.
+            </p>
+            <p>
+                Terima kasih sudah menjadi teman yang selalu ceria,
+                setia, dan penuh semangat. Semoga semua impianmu
+                tercapai dan hari-harimu selalu dipenuhi senyuman.
+            </p>
+            <p>
+                Tetaplah jadi <span class="highlight">Hanita Gembel</span>
+                yang kita semua sayangi! 💖
+            </p>
+        </div>
+
+        <div class="divider"></div>
+
+        <button class="btn" onclick="showSpecial()">💌 Buka Ucapan Spesial</button>
+
+        <div class="signature">
+            Dengan cinta,
+            <small>— Dari Kami yang Menyayangimu —</small>
+        </div>
+    </div>
+
+    <!-- ==== PLAYER MUSIK DI BAWAH KARTU ==== -->
+    <div class="music-player" id="musicPlayer">
+        <div class="music-icon">💿</div>
+        <div class="music-info">
+            <div class="music-title" id="musicTitle">Lagu Ulang Tahun</div>
+            <div class="music-sub">Klik play untuk memutar 🎵</div>
+        </div>
+        <div class="music-controls">
+            <input type="range" class="volume-slider" id="volumeSlider" min="0" max="1" step="0.01" value="0.7" title="Volume">
+            <button class="play-btn" id="playBtn" onclick="toggleMusic()">▶</button>
+        </div>
+    </div>
+
+    <div class="modal" id="specialModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">✕</button>
+            <h2>🎁 Pesan Spesial</h2>
+            <p>
+                <strong>Hanita Gembel</strong>, semoga panjang umur,
+                sehat selalu, dan bahagia dunia akhirat.
+            </p>
+            <p>
+                Jangan pernah berubah ya! Tetap jadi pribadi yang
+                selalu bikin orang lain tersenyum. 😄
+            </p>
+            <p>
+                Semoga tahun ini menjadi tahun terbaikmu!
+                <strong>Happy Birthday, Hanita Gembel! 🎂🎉</strong>
+            </p>
+            <button class="btn" onclick="closeModal()">Terima Kasih 💕</button>
+        </div>
+    </div>
+
+    <!-- Audio element -->
+    <audio id="bgMusic" loop preload="auto"></audio>
+
+    <script>
+        /* =====================================================
+           ⬇️⬇️⬇️  URL LAGU SUDAH DIISI  ⬇️⬇️⬇️
+           ===================================================== */
+        const MUSIC_URL = "https://free-orange-vur6uyrf.edgeone.dev";
+        const MUSIC_TITLE = "Selamat Ulang Tahun, Hanita Gembel";
+
+        /* ===================================================== */
+
+        const audio = document.getElementById('bgMusic');
+        const playBtn = document.getElementById('playBtn');
+        const musicPlayer = document.getElementById('musicPlayer');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const musicTitle = document.getElementById('musicTitle');
+
+        // Set sumber audio & judul dari URL yang diisi di atas
+        audio.src = MUSIC_URL;
+        musicTitle.textContent = MUSIC_TITLE;
+
+        // Set volume awal
+        audio.volume = volumeSlider.value;
+
+        // Fungsi play / pause
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play()
+                    .then(() => {
+                        playBtn.textContent = '⏸';
+                        musicPlayer.classList.add('playing');
+                    })
+                    .catch((err) => {
+                        alert('Musik tidak dapat diputar.\nPastikan URL lagu sudah diisi dengan benar.\n\nDetail: ' + err.message);
+                    });
+            } else {
+                audio.pause();
+                playBtn.textContent = '▶';
+                musicPlayer.classList.remove('playing');
+            }
+        }
+
+        // Kontrol volume
+        volumeSlider.addEventListener('input', function() {
+            audio.volume = this.value;
+        });
+
+        // Reset tombol saat lagu selesai (jika loop dimatikan)
+        audio.addEventListener('ended', function() {
+            playBtn.textContent = '▶';
+            musicPlayer.classList.remove('playing');
+        });
+
+        // ---- Confetti ----
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#feca57', '#ff9ff3', '#54a0ff', '#48dbfb', '#1dd1a1'];
+            const confettiCount = 80;
+
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                confetti.style.animationDelay = Math.random() * 5 + 's';
+                confetti.style.width = (Math.random() * 8 + 5) + 'px';
+                confetti.style.height = (Math.random() * 8 + 5) + 'px';
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                document.body.appendChild(confetti);
+            }
+        }
+
+        // ---- Modal ----
+        function showSpecial() {
+            document.getElementById('specialModal').classList.add('active');
+            createConfetti();
+        }
+
+        function closeModal() {
+            document.getElementById('specialModal').classList.remove('active');
+        }
+
+        document.getElementById('specialModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        window.addEventListener('load', createConfetti);
+    </script>
+</body>
+</html>
